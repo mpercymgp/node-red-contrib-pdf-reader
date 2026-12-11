@@ -16,8 +16,11 @@ A Node-RED node to extract PDF text content. Heavily inspired by https://github.
 
 | Key                  | Description                                                                                                                |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| msg.payload.data     | (object \| string) Either a buffer object that corresponds to a pdf file or a filepath leading to a pdf file to be decoded |
+| msg.payload.data     | (Buffer \| Uint8Array \| ArrayBuffer) PDF file contents, not a filepath                                                     |
 | msg.payload.password | (string, optional) Password of the PDF file                                                                                |
+
+Missing or invalid data, incorrect passwords, and page errors are reported to a
+Node-RED Catch node.
 
 ### Config
 

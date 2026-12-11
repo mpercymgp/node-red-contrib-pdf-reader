@@ -41,8 +41,8 @@
         href="https://github.com/mozilla/pdf.js"> here</a> to extract text data.</p>
 <h3>Inputs</h3>
 <dl class="message-properties">
-    <dt>payload.data<span class="property-type">object | string</span></dt>
-    <dd>Either a buffer object that corresponds to a pdf file</dd>
+    <dt>payload.data<span class="property-type">Buffer | Uint8Array | ArrayBuffer</span></dt>
+    <dd>The contents of a PDF file, not a filepath. Errors can be handled with a Catch node.</dd>
     <dt class="optional">payload.password<span class="property-type">string</span></dt>
     <dd>Password of the PDF file</dd>
 </dl>
