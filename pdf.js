@@ -53,26 +53,36 @@ module.exports = async function (RED) {
       /** @type {import("node-red__registry").Node & Config} */
       const node = this;
 
-      node.on("input", async (msg) => {
-        /** @type {string | number[] | ArrayBuffer | any[] | undefined} */
-        const data = msg.payload.data;
-        /** @type {string | undefined} */
-        const password = msg.payload.password ?? node.password;
-
-        if (!data) {
-          node.error("FieldError: Missing payload data");
-          return;
-        }
-
+      node.on("input", async (msg, send, done) => {
         try {
+          /** @type {string | number[] | ArrayBuffer | Uint8Array | undefined} */
+          let data = msg.payload?.data;
+          /** @type {string | undefined} */
+          const password = msg.payload?.password ?? node.password;
+
+          if (!data) {
+            throw new Error("FieldError: Missing payload data");
+          }
+
+          if (Buffer.isBuffer(data)) {
+            data = Uint8Array.from(data);
+          }
+
           const pdfDocument = await pdfjsLib.getDocument({
             data,
             password,
           }).promise;
           const result = await this.retrievePdfTextContent(pdfDocument);
           node.send({ payload: result });
+          if (done) {
+            done();
+          }
         } catch (error) {
-          node.error(`UnknownError: Failed to load PDF ${e}`);
+          if (done) {
+            done(error);
+          } else {
+            node.error(error, msg);
+          }
         }
       });
     }
