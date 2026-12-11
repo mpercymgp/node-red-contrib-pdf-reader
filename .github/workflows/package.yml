@@ -1,0 +1,24 @@
+name: Package npm tarball
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+      - name: Create package tarball
+        run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: node-red-contrib-pdf-reader
+          path: node-red-contrib-pdf-reader-*.tgz
+          if-no-files-found: error
+          retention-days: 30
