@@ -73,13 +73,21 @@ test("reads a Node.js Buffer without changing it", async () => {
 test("continues to read Uint8Array input", async () => {
   const node = await createNode();
   const completed = [];
+  const msg = {
+    topic: "document",
+    payload: { data: Uint8Array.from(makePdf()) },
+    metadata: { source: "test" },
+  };
   await node.input(
-    { payload: { data: Uint8Array.from(makePdf()) } },
+    msg,
     undefined,
     (error) => completed.push(error),
   );
   assert.deepEqual(completed, [undefined]);
-  assert.equal(node.messages[0].payload[0][0].t, "Hello PDF");
+  assert.equal(node.messages[0], msg);
+  assert.deepEqual(msg.metadata, { source: "test" });
+  assert.equal(msg.topic, "document");
+  assert.equal(msg.payload[0][0].t, "Hello PDF");
 });
 
 test("reports invalid PDFs and invalid pages through done", async () => {
