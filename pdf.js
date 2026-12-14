@@ -73,7 +73,8 @@ module.exports = async function (RED) {
             password,
           }).promise;
           const result = await this.retrievePdfTextContent(pdfDocument);
-          node.send({ payload: result });
+          msg.payload = result;
+          node.send(msg);
           if (done) {
             done();
           }
